@@ -37,28 +37,13 @@ export default function Apply() {
         <div>
           <h2 className="text-4xl font-extrabold sm:text-5xl">Ready to grow your TikTok?</h2>
           <p className="mt-4 max-w-md text-paper/75">
-            Tell us about your account. We reply within one working day with next steps.
+            Tell us about your account. We will review your application and get back to you with next steps.
           </p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4 rounded-3xl bg-paper p-6 text-ink sm:p-8">
-          <label className="block font-medium">Full name
-            <input name="name" required autoComplete="name" className={field} />
-          </label>
           <label className="block font-medium">TikTok handle
             <input name="handle" required placeholder="@yourhandle" className={field} />
-          </label>
-          <label className="block font-medium">Email
-            <input name="email" type="email" required autoComplete="email" className={field} />
-          </label>
-          <label className="block font-medium">Followers
-            <select name="followers" required defaultValue="" className={field}>
-              <option value="" disabled>Choose a range</option>
-              <option>Under 1K</option>
-              <option>1K to 10K</option>
-              <option>10K to 100K</option>
-              <option>100K+</option>
-            </select>
           </label>
           <label className="block font-medium">What do you want help with?
             <textarea name="message" rows={4} className={field} />
@@ -71,8 +56,8 @@ export default function Apply() {
           </button>
 
           <p role="status" aria-live="polite" className="min-h-6 text-sm">
-            {status === "sent" && "Application received. We will email you within one working day."}
-            {status === "error" && <span className="text-coral">{error} Try again or email us.</span>}
+            {status === "sent" && "Application received. We will be in touch soon."}
+            {status === "error" && <span className="text-coral">{error} Try again.</span>}
           </p>
         </form>
       </div>

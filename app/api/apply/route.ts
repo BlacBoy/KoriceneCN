@@ -11,9 +11,9 @@ export async function POST(req: Request) {
   // Honeypot: pretend success so bots move on
   if (body.website) return NextResponse.json({ ok: true });
 
-  const { name, handle, email, followers } = body;
-  if (!name || !handle || !email || !followers || !/^\S+@\S+\.\S+$/.test(email)) {
-    return NextResponse.json({ error: "Please fill in every required field with a valid email." }, { status: 400 });
+  const { handle } = body;
+  if (!handle) {
+    return NextResponse.json({ error: "Please enter your TikTok handle." }, { status: 400 });
   }
 
   // TODO: deliver the application. Easiest options:
