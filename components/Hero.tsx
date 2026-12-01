@@ -17,11 +17,11 @@ export default function Hero() {
           {site.tagline}
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/75">
-          Koricene runs your TikTok like a studio would: sharper content, managed accounts, a brand people remember,
-          and a written plan for what to post next.
+          Koricene gives your TikTok the full studio treatment: scroll-stopping content, a polished profile, a brand people
+          remember and a game plan for what to post (and when to go LIVE). Less guessing, more glowing up. ✨
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#apply" className="btn btn-primary">Apply to join</a>
+          <a href={site.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Apply to join</a>
           <a href="#services" className="btn btn-ghost">See what we do</a>
         </div>
       </div>

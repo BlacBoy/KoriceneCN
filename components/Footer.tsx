@@ -12,7 +12,6 @@ export default function Footer() {
         <nav aria-label="Footer" className="flex flex-wrap gap-6 text-sm font-medium">
           {nav.map((n) => <a key={n.href} href={n.href} className="hover:text-coral">{n.label}</a>)}
           <a href={site.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-coral">TikTok</a>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-coral">Instagram</a>
           <a href={`mailto:${site.email}`} className="hover:text-coral">{site.email}</a>
           <Link href="/privacy" className="hover:text-coral">Privacy</Link>
         </nav>

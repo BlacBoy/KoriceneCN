@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { @apply bg-paper text-ink font-body antialiased; }
 h1, h2, h3 { @apply font-display tracking-tight; }
 
