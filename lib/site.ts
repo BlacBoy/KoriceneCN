@@ -4,27 +4,27 @@ export const site = {
   short: "Koricene",
   url: "https://koricenecn.com",
   email: "hello@koricenecn.com",
-  tiktok: "https://www.tiktok.com/@koricenecn", // TODO: real handle
-  instagram: "https://www.instagram.com/koricenecn", // TODO
+  applyUrl: "https://www.tiktok.com/link/v2?aid=1988&lang=en-GB&scene=bio_url&target=https%3A%2F%2Fwww.tiktok.com%2Ft%2FZMAXsYU4u%2F",
+  tiktok: "https://www.tiktok.com/@koricene_cn_uk",
+  tiktokHandle: "@koricene_cn_uk",
   tagline: "We turn TikTok creators into brands.",
   description:
     "Koricene is a TikTok creator network. We manage creator accounts, sharpen content and branding, and give you a clear blueprint for growth.",
 };
 
 export const nav = [
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "How it works" },
-  { href: "#creators", label: "Creators" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#services", label: "Services" },
+  { href: "/#process", label: "How it works" },
+  { href: "/#creators", label: "Creators" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export const services = [
-  { title: "Content elevation", body: "Hooks, edits, pacing and posting rhythm reviewed by people who edit for TikTok every day." },
-  { title: "Account management", body: "We run the day-to-day: scheduling, comments, analytics and platform compliance." },
-  { title: "Branding", body: "Handle, bio, visual style and a voice your audience recognises in one second." },
-  { title: "Growth blueprint", body: "A written plan with weekly targets, content pillars and tested formats for your niche." },
-  { title: "LIVE support", body: "Go-live schedules, co-host matching and gifting guidance for creators ready for LIVE." },
-  { title: "Brand deals", body: "We bring campaigns that fit your audience and handle the briefs and payment follow-up." },
+  { title: "Content elevation", body: "Stronger hooks, tighter edits and smarter posting, so people stop scrolling and watch till the end." },
+  { title: "Account management", body: "Schedules, comments, analytics and TikTok's rules, all kept in check. You bring the vibes, we handle the admin." },
+  { title: "Branding", body: "A handle, bio and look that match your vibe, plus a voice people recognise in one scroll." },
+  { title: "Growth blueprint", body: "A plan with monthly targets, LIVE activity and tested formats for your niche. Clear goals, zero panic." },
+  { title: "LIVE support", body: "Go-live schedules, co-host matching and gifting tips to help you own the LIVE stage." },
 ];
 
 export const steps = [
@@ -65,7 +65,7 @@ export const creators: Creator[] = [
     from: "#FF4B6E", to: "#FFD43B",
   },
   {
-    slug: "pam", name: "Pam", handle: "@pamsworld20", niche: "General Entertainer",
+    slug: "pam", name: "Pam", handle: "@pamsworld20", niche: "Entertainment Host",
     image: "/creators/pam.jpg",
     tagline: "TikTok LIVE entertainer and streamer, host of Pam's World.",
     bio: [
@@ -99,6 +99,18 @@ export const creators: Creator[] = [
     highlights: ["Builds her own custom AI tools", "Spoken-word reflections and daily affirmations", "Compassionate mental health encouragement"],
     tiktok: "https://www.tiktok.com/@chinyeretari",
     from: "#FFD43B", to: "#FF4B6E",
+  },
+  {
+    slug: "sweet-tea", name: "Sweet Tea", handle: "@sweetgyal.mo", niche: "LIVE Co-Hosting",
+    image: "/creators/sweet-tea.jpg",
+    tagline: "TikTok LIVE co-hosting and interactive entertainment.",
+    bio: [
+      "SweetGyal.Mo is a natural conversationalist and sought-after LIVE co-host who elevates every stream she joins. Specializing in interactive chat sessions, she brings effortless charm, quick humor, and a warm, welcoming presence to the screen.",
+      "Rather than relying on solo uploads, Mo thrives in real-time, unscripted moments, keeping audiences hooked, matching any room's energy, and turning casual viewers into regulars.",
+    ],
+    highlights: ["Sought-after TikTok LIVE co-host", "Interactive chat sessions", "Thrives in real-time, unscripted moments"],
+    tiktok: "https://www.tiktok.com/@sweetgyal.mo",
+    from: "#FF4B6E", to: "#3355FF",
   },
 ];
 

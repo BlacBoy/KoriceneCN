@@ -6,7 +6,7 @@ export default function Creators() {
   return (
     <section id="creators" className="container-x py-20 md:py-28">
       <h2 className="max-w-2xl text-4xl font-extrabold sm:text-5xl">Meet Some Creators</h2>
-      <ul className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
+      <ul className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-5">
         {creators.map((c) => (
           <li key={c.slug}>
             <Link href={`/creators/${c.slug}`} className="group block">

@@ -61,7 +61,7 @@ export default async function CreatorPage({ params }: Props) {
             {c.tiktok && (
               <a href={c.tiktok} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">View on TikTok</a>
             )}
-            <Link href="/#apply" className="btn btn-primary">Apply to join</Link>
+            <a href={site.applyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Apply to join</a>
           </div>
         </div>
       </div>
