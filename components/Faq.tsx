@@ -13,6 +13,12 @@ export default function Faq() {
                 <span className="text-2xl text-coral transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
               <p className="mt-3 max-w-prose leading-relaxed text-ink/75">{f.a}</p>
+              {f.list && (
+                <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5 leading-relaxed text-ink/75">
+                  {f.list.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              )}
+              {f.note && <p className="mt-3 max-w-prose leading-relaxed text-ink/75">{f.note}</p>}
             </details>
           ))}
         </div>
