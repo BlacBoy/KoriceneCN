@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import { creators, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -10,13 +15,24 @@ export function generateStaticParams() {
   return creators.map((c) => ({ slug: c.slug }));
 }
 
+// Per-creator share image: /public/og/<slug>.png (1200x630). Falls back to the site-wide image if missing.
+const ogImageFor = (slug: string) =>
+  existsSync(path.join(process.cwd(), "public", "og", `${slug}.png`)) ? `/og/${slug}.png` : "/og.png";
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = creators.find((x) => x.slug === slug);
   if (!c) return {};
+  const title = `${c.name} | ${c.niche}`;
+  const description = c.tagline ?? `${c.name} (${c.handle}) is a ${c.niche} creator on ${site.name}.`;
+  const url = `/creators/${c.slug}`;
+  const image = { url: ogImageFor(c.slug), width: 1200, height: 630, alt: `${c.name}, ${c.niche} creator` };
   return {
-    title: c.name,
-    description: c.tagline ?? `${c.name} (${c.handle}) is a ${c.niche} creator on ${site.name}.`,
+    title: { absolute: `${title} | ${site.short}` },
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: site.name, type: "profile", locale: "en_GB", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
@@ -25,7 +41,23 @@ export default async function CreatorPage({ params }: Props) {
   const c = creators.find((x) => x.slug === slug);
   if (!c) notFound();
 
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: c.name,
+    alternateName: c.handle,
+    description: c.tagline ?? c.niche,
+    jobTitle: c.niche,
+    url: `${site.url}/creators/${c.slug}`,
+    ...(c.image ? { image: `${site.url}${c.image}` } : {}),
+    ...(c.tiktok ? { sameAs: [c.tiktok] } : {}),
+    memberOf: { "@type": "Organization", name: site.name, url: site.url },
+  };
+
   return (
+    <>
+    <JsonLd data={person} />
+    <Header />
     <main className="container-x py-12 md:py-20">
       <Link href="/#creators" className="btn btn-ghost !py-2">&larr; All creators</Link>
 
@@ -66,5 +98,7 @@ export default async function CreatorPage({ params }: Props) {
         </div>
       </div>
     </main>
+    <Footer />
+    </>
   );
 }

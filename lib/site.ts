@@ -8,6 +8,8 @@ export const site = {
   tiktok: "https://www.tiktok.com/@koricene_cn_uk",
   tiktokHandle: "@koricene_cn_uk",
   tagline: "We turn TikTok creators into brands.",
+  // Fill these in if Koricene is a registered company. They appear in the footer and privacy policy only when set.
+  legal: { companyName: "", companyNumber: "", registeredAddress: "" },
   description:
     "Koricene is a TikTok creator network. We manage creator accounts, sharpen content and branding, and give you a clear blueprint for growth.",
 };
@@ -28,9 +30,9 @@ export const services = [
 ];
 
 export const steps = [
-  { title: "Apply", body: "Share your handle and niche. Takes two minutes." },
+  { title: "Apply", body: "Share your TikTok handle and what you want to achieve. Takes two minutes." },
   { title: "Audit", body: "We review your account and send back what to fix first." },
-  { title: "Onboard", body: "Sign the agreement, grant access, and meet your account lead." },
+  { title: "Onboard", body: "Meet your account lead and agree your plan together. Your account and login stay yours." },
   { title: "Grow", body: "Weekly content plans, edits and reports. We adjust as the data comes in." },
 ];
 
@@ -105,7 +107,7 @@ export const creators: Creator[] = [
 export type Faq = { q: string; a: string; list?: string[]; note?: string };
 
 export const faqs: Faq[] = [
-  { q: "Who can join Koricene?", a: "Any creator who goes LIVE on TikTok, whether you're just starting out or already have a loyal community, and wants structured support to level up. If you show up for your audience, we'll show up for you." },
+  { q: "Who can join Koricene?", a: "Any creator who goes LIVE on TikTok, whether you're just starting out or already have a loyal community, and wants structured support to level up. If you show up for your audience, we'll show up for you. You must be 18 or over to apply." },
   { q: "What does it cost?", a: "Absolutely free! Zero. Nada. Not even a coin for the For You Page gods. 🙌 Keep your money for ring lights and snacks." },
   { q: "Do you guarantee growth?", a: "We can't promise a viral moment (the algorithm has a mind of its own 😅), but we do promise a plan. Growth depends on three things: showing up consistently, going LIVE often, and using the feedback we give you. We track progress together with simple check-ins on your followers, LIVE viewers, watch time and engagement. Put in the time and effort, and we'll help you turn it into steady growth." },
   { q: "Do I keep ownership of my account?", a: "YES! 🙌 Your account is 100% yours, and joining the Koricene network doesn't change that. We don't control your account. You stay in charge of your login, your content and every decision. We're the hype crew in your corner, not the ones holding your keys, so your account stays safe." },

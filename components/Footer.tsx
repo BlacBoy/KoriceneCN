@@ -8,6 +8,13 @@ export default function Footer() {
         <div>
           <p className="font-display text-lg font-extrabold">{site.name}</p>
           <p className="text-sm text-ink/70">&copy; {new Date().getFullYear()} {site.short}. All rights reserved.</p>
+          {site.legal.companyName && (
+            <p className="text-sm text-ink/70">
+              {site.legal.companyName}
+              {site.legal.companyNumber && `, company no. ${site.legal.companyNumber}`}
+              {site.legal.registeredAddress && `, ${site.legal.registeredAddress}`}
+            </p>
+          )}
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-6 text-sm font-medium">
           {nav.map((n) => <a key={n.href} href={n.href} className="hover:text-coral">{n.label}</a>)}

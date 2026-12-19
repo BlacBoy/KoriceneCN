@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -7,6 +8,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 export default function Apply() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [blocked, setBlocked] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -16,7 +18,11 @@ export default function Apply() {
     setError("");
 
     // Open TikTok straight away (inside the click) so pop-up blockers allow it.
-    window.open(site.applyUrl, "_blank", "noopener,noreferrer");
+    // (Not using the "noopener" feature here, because it makes window.open always return null,
+    // which would hide whether the tab really opened.)
+    const tab = window.open(site.applyUrl, "_blank");
+    if (tab) tab.opener = null;
+    setBlocked(!tab);
 
     try {
       const res = await fetch("/api/apply", {
@@ -67,9 +73,24 @@ export default function Apply() {
             {status === "sent" && "Thanks! We have your details. Finish your application in the TikTok tab that just opened."}
             {status === "error" && (
               <span className="text-coral">
-                {error} Your TikTok tab still opened, so you can finish there, or email {site.email}.
+                {error} {blocked ? "" : "Your TikTok tab still opened, so you can finish there, or "}
+                {blocked ? "You can still finish on TikTok using the link below, or email " : "email "}
+                {site.email}.
               </span>
             )}
+            {blocked && (status === "sent" || status === "error") && (
+              <span className="mt-2 block">
+                Your browser blocked the TikTok tab.{" "}
+                <a href={site.applyUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cobalt underline">
+                  Open the TikTok application
+                </a>
+              </span>
+            )}
+          </p>
+
+          <p className="text-xs text-ink/65">
+            You must be 18 or over to apply. We use what you enter to review your application, as set out in our{" "}
+            <Link href="/privacy" className="underline">Privacy Policy</Link>.
           </p>
         </form>
       </div>
