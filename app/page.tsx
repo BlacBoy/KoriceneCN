@@ -28,7 +28,7 @@ export default function Home() {
     <>
       <JsonLd data={organization} />
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <Services />
         <Process />

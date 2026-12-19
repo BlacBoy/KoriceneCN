@@ -72,7 +72,7 @@ export default function Apply() {
           <p role="status" aria-live="polite" className="min-h-6 text-sm">
             {status === "sent" && "Thanks! We have your details. Finish your application in the TikTok tab that just opened."}
             {status === "error" && (
-              <span className="text-coral">
+              <span className="text-coral-deep">
                 {error} {blocked ? "" : "Your TikTok tab still opened, so you can finish there, or "}
                 {blocked ? "You can still finish on TikTok using the link below, or email " : "email "}
                 {site.email}.

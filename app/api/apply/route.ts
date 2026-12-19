@@ -4,7 +4,36 @@ import { NextResponse } from "next/server";
 const clean = (v: unknown, max: number) =>
   typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max) : "";
 
+// Best-effort rate limit: 5 applications per IP per hour. Memory is per server instance, so this slows
+// down simple spam but is not a hard guarantee. For stronger protection add Cloudflare Turnstile.
+const hits = new Map<string, { count: number; reset: number }>();
+const LIMIT = 5;
+const WINDOW_MS = 60 * 60 * 1000;
+
+function tooMany(ip: string) {
+  const now = Date.now();
+  if (hits.size > 1000) for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
+  const e = hits.get(ip);
+  if (!e || e.reset < now) {
+    hits.set(ip, { count: 1, reset: now + WINDOW_MS });
+    return false;
+  }
+  e.count += 1;
+  return e.count > LIMIT;
+}
+
 export async function POST(req: Request) {
+  if (!req.headers.get("content-type")?.includes("application/json")) {
+    return NextResponse.json({ error: "Invalid request." }, { status: 415 });
+  }
+  if (Number(req.headers.get("content-length") ?? 0) > 10_000) {
+    return NextResponse.json({ error: "Invalid request." }, { status: 413 });
+  }
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
+  if (tooMany(ip)) {
+    return NextResponse.json({ error: "Too many applications from your connection. Please try again later." }, { status: 429 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await req.json();

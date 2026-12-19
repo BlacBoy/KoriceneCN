@@ -58,7 +58,7 @@ export default async function CreatorPage({ params }: Props) {
     <>
     <JsonLd data={person} />
     <Header />
-    <main className="container-x py-12 md:py-20">
+    <main id="main" className="container-x py-12 md:py-20">
       <Link href="/#creators" className="btn btn-ghost !py-2">&larr; All creators</Link>
 
       <div className="mt-10 grid gap-10 md:grid-cols-[1fr_1.3fr] md:items-start">

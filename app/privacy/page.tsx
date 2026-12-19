@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 const h2 = "mt-10 text-2xl font-extrabold";
 const p = "mt-4 leading-relaxed text-ink/80";
 const ul = "mt-4 list-disc space-y-2 pl-6 leading-relaxed text-ink/80";
-const a = "font-medium text-cobalt underline underline-offset-2 hover:text-coral";
+const a = "font-medium text-cobalt underline underline-offset-2 hover:text-coral-deep";
 
 export default function Privacy() {
   return (
     <>
       <Header />
-      <main className="container-x max-w-3xl py-16 md:py-20">
+      <main id="main" className="container-x max-w-3xl py-16 md:py-20">
         <h1 className="text-4xl font-extrabold sm:text-5xl">Privacy Policy</h1>
         <p className="mt-3 text-sm font-medium text-ink/60">Last Updated: December 2026</p>
 

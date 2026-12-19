@@ -36,7 +36,7 @@ export default function Hero() {
               className={`absolute aspect-[3/4] w-[44%] animate-rise overflow-hidden rounded-[24px] border-4 border-ink shadow-2xl ${t.cls}`}
             >
               {c.image && (
-                <Image src={c.image} alt="" fill priority sizes="(min-width: 768px) 200px, 40vw" className="object-cover" />
+                <Image src={c.image} alt="" fill priority={i < 2} sizes="(min-width: 768px) 200px, 40vw" className="object-cover" />
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-3 pt-8 text-white">
                 <p className="font-display text-xs font-bold sm:text-sm">{c.handle}</p>

@@ -7,7 +7,8 @@ const config: Config = {
       colors: {
         paper: "#F1F3FF",   // page background
         ink: "#16133D",     // text, dark sections
-        coral: "#FF4B6E",   // primary action
+        coral: "#FF4B6E",   // primary action (decorative use)
+        "coral-deep": "#D4244E", // coral for text and button backgrounds: meets WCAG AA contrast
         cobalt: "#3355FF",  // secondary accent
         sun: "#FFD43B",     // sticker highlight
       },

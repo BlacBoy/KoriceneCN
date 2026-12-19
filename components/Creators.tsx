@@ -25,7 +25,7 @@ export default function Creators() {
                 )}
                 <span className="relative rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold">{c.niche}</span>
               </div>
-              <p className="mt-3 font-display text-lg font-bold group-hover:text-coral">{c.name}</p>
+              <p className="mt-3 font-display text-lg font-bold group-hover:text-coral-deep">{c.name}</p>
               <p className="text-sm text-ink/70">{c.handle}{c.views ? ` · ${c.views} views` : ""}</p>
             </Link>
           </li>
