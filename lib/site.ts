@@ -89,18 +89,6 @@ export const creators: Creator[] = [
     from: "#16133D", to: "#3355FF",
   },
   {
-    slug: "chichilove", name: "ChiChiLove", handle: "@chinyeretari", niche: "AI Storytelling & Emotional Healing",
-    image: "/creators/chichilove.jpg",
-    tagline: "Live streamer bridging human empathy with custom AI technology.",
-    bio: [
-      "ChiChiLove is an innovative creator and live streamer bridging human empathy with custom AI technology. By building and leveraging her own AI tools to craft and deliver her message, she shares poetic spoken-word reflections, daily affirmations, and compassionate mental health encouragement at scale.",
-      "Grounded in faith and proud of her Nigerian heritage, she demonstrates how creators can pair technical AI prowess with genuine warmth to create a calm, uplifting refuge for anyone navigating anxiety, loneliness, or quiet seasons of growth.",
-    ],
-    highlights: ["Builds her own custom AI tools", "Spoken-word reflections and daily affirmations", "Compassionate mental health encouragement"],
-    tiktok: "https://www.tiktok.com/@chinyeretari",
-    from: "#FFD43B", to: "#FF4B6E",
-  },
-  {
     slug: "sweet-tea", name: "Sweet Tea", handle: "@sweetgyal.mo", niche: "LIVE Co-Hosting",
     image: "/creators/sweet-tea.jpg",
     tagline: "TikTok LIVE co-hosting and interactive entertainment.",

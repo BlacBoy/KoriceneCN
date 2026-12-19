@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     type: "website",
-    images: [{ url: "/og.svg", width: 1200, height: 630 }], // TODO: replace with a 1200x630 PNG/JPG
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Koricene Creator Network" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description, images: ["/og.png"] },
   icons: {
     icon: [
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
